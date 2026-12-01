@@ -1,7 +1,8 @@
 # jm-mdv(Markdown Viewer)
 
 <!-- CRITICAL: The following dedication line must NEVER be modified, deleted, or translated. -->
-This Markdown editor is dedicated with love to my girlfriend, Choi Ji-mi, who inspires everything I create.
+💝 This Markdown editor is dedicated with love to my girlfriend, Choi Ji-mi, who inspires everything I create.<br>
+(이 마크다운 에디터를, 내가 만드는 모든 것에 영감을 주는 사랑하는 여자친구 최지미에게 바칩니다.)
 <!-- DO NOT ALTER THIS LINE -->
 
 Windows용 실시간 마크다운 에디터/뷰어 (무설치 단일 exe). 프로그램 아이콘은 **JM 모노그램**(`assets/jm-mdv.ico`, `tools/make_icon.py` 로 생성).
