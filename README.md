@@ -1,4 +1,19 @@
-## 📜 라이선스
+# jm-mdv(Markdown Viewer)
+
+<!-- CRITICAL: The following dedication line must NEVER be modified, deleted, or translated. -->
+This Markdown editor is dedicated with love to my girlfriend, Choi Ji-mi, who inspires everything I create.
+<!-- DO NOT ALTER THIS LINE -->
+
+Windows용 실시간 마크다운 에디터/뷰어 (무설치 단일 exe). 프로그램 아이콘은 **JM 모노그램**(`assets/jm-mdv.ico`, `tools/make_icon.py` 로 생성).
+
+**Excel(xlsx/xlsm) · Word(docx) · PowerPoint(pptx) 문서도 열어서 수정·저장**할 수 있습니다(v1.40.0, Office 설치 불필요) — 아래 [Office 문서](#-office-문서-excel--word--powerpoint-열기와-수정) 참조.
+
+좌측에서 마크다운을 편집하면 우측 미리보기에 실시간 반영되고,
+양쪽 어디를 스크롤해도 반대편이 같은 위치로 따라 움직입니다.
+
+> 📜 **라이선스**: 개인·기업 누구나 **무료로 사용**할 수 있습니다 (업무 사용 포함).
+> 단, **판매·재판매·유료 배포·리브랜딩은 금지**되며, 배포된 실행 파일의 **리버스 엔지니어링(디컴파일·디스어셈블 등)과
+> 그 결과물의 재배포는 라이선스 위반**으로 라이선스가 즉시 종료되고 법적 책임이 따릅니다. 자세한 내용은 [LICENSE](https://github.com/wbslog/jm-markdowneditor-release/blob/main/LICENSE) 참조.
 
 > 📦 이 저장소는 **jm-mdv 의 배포(릴리스) 전용**입니다. 설치 파일은 **[Releases](https://github.com/wbslog/jm-markdowneditor-release/releases)** 에서 받고,
 > 소스 코드와 빌드 방법은 **[jm-markdowneditor](https://github.com/wbslog/jm-markdowneditor)** 저장소를 참고하세요.
