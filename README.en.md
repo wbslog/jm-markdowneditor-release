@@ -39,18 +39,29 @@ The user interface is available in **Korean and English** (toggle `KOR / ENG` at
 ---
 
 
-## ✨ Features
+## ⚡ Quick start
 
-- **Live preview editing** — editor and preview side by side, multiple files in tabs, synchronized scrolling, zoom 50–200 %
-- **Light / dark appearance** — `☀️ / 🌙` toggle (light mode follows Windows File Explorer), four preview themes, preview dark mode
-- **Files and folders** — Explorer-style folder tree, multi-select and drag to move, drag-and-drop from Explorer/Finder, each tab remembers its position
-- **Rich Markdown** — tables, syntax-highlighted code, task lists, footnotes, admonitions (`!!! note`), badges, column layout (`::: columns`), **Mermaid diagrams**
-- **Office documents** — xlsx / xlsm / docx / pptx open as Markdown; `Ctrl+S` writes only the changed cells, paragraphs and text boxes back, keeping formulas and formatting
-- **Web editor (WYSIWYG)** — edit the rendered document directly
-- **Confluence Cloud** — browse, open, edit and update pages, or upload the current document as a new page
-- **More** — HTML export, automatic backups, built-in manual, automatic updates
+1. **Download** — the `Download for Windows` button above (or `scoop install jm-mdv/jm-mdv`); on macOS, `jm-mdv.app.zip`.
+2. **Run** — double-click `jm-mdv.exe`. If SmartScreen appears the first time, click **More info → Run anyway** (see [Troubleshooting](#-troubleshooting)).
+3. **Open a document** — drop a `.md` file on the window or press `Ctrl+O`; edit and press `Ctrl+S` to save.
 
-> 🖥️ Shortcuts use `Ctrl` on Windows and `⌘` on macOS. Files are read as UTF-8 / UTF-8 (BOM) / CP949 and saved as UTF-8.
+Type this,
+
+````markdown
+### Progress
+
+| Item | Done | Status |
+|------|-----:|:------:|
+| Build | 75% | **Active**{.badge .blue} |
+
+```mermaid
+flowchart LR
+    A[Request] --> B{Review} -->|approve| C[Build]
+```
+````
+
+and the preview on the right immediately shows **a table with a colored badge and a flowchart** (see the GIF above).
+Tables, highlighted code, task lists, footnotes, admonitions (`!!! note`) and columns (`::: columns`) work the same way.
 
 
 ---
@@ -87,11 +98,74 @@ scoop install jm-mdv/jm-mdv
 ---
 
 
+## ✨ Features
+
+- **Live preview editing** — editor and preview side by side, multiple files in tabs, synchronized scrolling, zoom 50–200 %
+- **Light / dark appearance** — `☀️ / 🌙` toggle (light mode follows Windows File Explorer), four preview themes, preview dark mode
+- **Files and folders** — Explorer-style folder tree, multi-select and drag to move, drag-and-drop from Explorer/Finder, each tab remembers its position
+- **Rich Markdown** — tables, syntax-highlighted code, task lists, footnotes, admonitions (`!!! note`), badges, column layout (`::: columns`), **Mermaid diagrams**
+- **Office documents** — xlsx / xlsm / docx / pptx open as Markdown; `Ctrl+S` writes only the changed cells, paragraphs and text boxes back, keeping formulas and formatting
+- **Web editor (WYSIWYG)** — edit the rendered document directly
+- **Confluence Cloud** — browse, open, edit and update pages, or upload the current document as a new page
+- **More** — HTML export, automatic backups, built-in manual, automatic updates
+
+> 🖥️ Shortcuts use `Ctrl` on Windows and `⌘` on macOS. Files are read as UTF-8 / UTF-8 (BOM) / CP949 and saved as UTF-8.
+
+
+---
+
+
 ## 🚀 Updates
 
 On start the app checks this repository's [Releases](https://github.com/wbslog/jm-markdowneditor-release/releases).
 When a new version exists, **Download & restart** replaces the running `.exe` in place and relaunches it (Windows).
 On macOS the app opens the release page; download the new `jm-mdv.app.zip` and replace the app.
+
+
+---
+
+
+## ⌨️ Keyboard shortcuts
+
+On macOS use `⌘ (Command)` instead of `Ctrl`.
+
+| Shortcut | Action |
+|:---------|:-------|
+| `Ctrl+N` | New document |
+| `Ctrl+O` | Open files (several at once open as tabs) |
+| `Ctrl+S` | Save (Confluence pages go to Confluence, Office files back into the original) |
+| `Ctrl+Shift+S` | Save as |
+| `Ctrl+F` | Search — `Enter` / `Shift+Enter` or `F3` / `Shift+F3` for next/previous, `Esc` to close |
+| `Ctrl+mouse wheel` | Zoom (50–200 %) |
+| `Space` + drag | Pan the preview |
+| `Tab` | Insert 4 spaces |
+
+
+---
+
+
+## 🔧 Troubleshooting
+
+| Symptom | Fix |
+|:--------|:----|
+| **"Windows protected your PC"** and the app does not start | Click **More info → Run anyway**. The app is not code-signed yet; this is needed only once |
+| macOS: **"jm-mdv is damaged and can't be opened"** | Run `xattr -dr com.apple.quarantine /Applications/jm-mdv.app` in Terminal, then open it again |
+| The window does not appear or stays white | Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (preinstalled on most Windows 10/11 PCs) |
+| Double-clicking a `.md` file opens an old version | The file association points to an old exe. Right-click a `.md` file → Open with → Choose another app → pick the new `jm-mdv.exe` |
+| Saving an Excel/Word file fails with **"in use by another program"** | Close the file in Office and save again |
+| Excel charts or images disappear after saving | Charts, images and pivot tables are not preserved (a warning is shown when opening). Use `🖥️ Open in default app` for those files |
+| High memory use or **Not responding** | Send the `jm-mdv_dump.log` created next to `jm-mdv.exe` to the email below |
+
+
+---
+
+
+## 💻 Requirements
+
+| OS | Requirements |
+|:---|:-------------|
+| Windows | Windows 10 / 11 (64-bit), Microsoft Edge WebView2 Runtime (usually preinstalled) |
+| macOS | Apple Silicon (M1 or later). Not notarized — allow it once on first launch |
 
 
 ---

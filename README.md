@@ -26,12 +26,11 @@
 
 ---
 
-Windows용 실시간 마크다운 에디터/뷰어 (무설치 단일 exe). 프로그램 아이콘은 **JM 모노그램**(`assets/jm-mdv.ico`, `tools/make_icon.py` 로 생성).
+**jm-mdv 는 설치 없이 파일 하나로 실행되는 마크다운 에디터/뷰어입니다.** 왼쪽에 마크다운을 쓰면 오른쪽 미리보기에 바로 그려지고, 양쪽 스크롤이 함께 움직입니다.
 
-**Excel(xlsx/xlsm) · Word(docx) · PowerPoint(pptx) 문서도 열어서 수정·저장**할 수 있습니다(v1.40.0, Office 설치 불필요) — 아래 [Office 문서](#-office-문서-excel--word--powerpoint-열기와-수정) 참조.
-
-좌측에서 마크다운을 편집하면 우측 미리보기에 실시간 반영되고,
-양쪽 어디를 스크롤해도 반대편이 같은 위치로 따라 움직입니다.
+- **설치 불필요** — Windows 는 `jm-mdv.exe` 하나, macOS 는 `jm-mdv.app` 하나로 실행
+- **Office 문서도 편집** — Excel · Word · PowerPoint 파일을 마크다운으로 열어, 바뀐 부분만 원본에 저장(수식·서식 유지, Office 설치 불필요)
+- **문서 도구 한곳에** — Mermaid 다이어그램, 웹에디터(WYSIWYG), HTML 내보내기, Confluence 업로드, 자동 백업
 
 > 📜 **라이선스**: 개인·기업 누구나 **무료로 사용**할 수 있습니다 (업무 사용 포함).
 > 단, **판매·재판매·유료 배포·리브랜딩은 금지**되며, 배포된 실행 파일의 **리버스 엔지니어링(디컴파일·디스어셈블 등)과
@@ -40,26 +39,96 @@ Windows용 실시간 마크다운 에디터/뷰어 (무설치 단일 exe). 프�
 
 ---
 
-> 📦 이 저장소는 **jm-mdv 의 배포(릴리스) 전용**입니다. 설치 파일은 **[Releases](https://github.com/wbslog/jm-markdowneditor-release/releases)** 에서 받고,
-> 소스 코드와 빌드 방법은 **[jm-markdowneditor](https://github.com/wbslog/jm-markdowneditor)** 저장소를 참고하세요.
->
-> **🪟 Windows 바로 받기**: <https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.exe>
+> 📦 이 저장소는 **jm-mdv 의 배포(릴리스) 전용**입니다. 설치 파일과 버전별 변경 내용은 **[Releases](https://github.com/wbslog/jm-markdowneditor-release/releases)** 에 있습니다.
+
+---
+
+## ⚡ 빠른 시작
+
+1. **내려받기** — 위의 `Windows 다운로드` 버튼(또는 `scoop install jm-mdv/jm-mdv`), macOS 는 `jm-mdv.app.zip`.
+2. **실행** — `jm-mdv.exe` 더블클릭. 처음 한 번 SmartScreen 경고가 뜨면 **추가 정보 → 실행** ([문제 해결](#-문제-해결) 참고).
+3. **문서 열기** — `.md` 파일을 창에 끌어다 놓거나 `Ctrl+O`. 고친 뒤 `Ctrl+S` 로 저장합니다.
+
+아래처럼 입력하면,
+
+````markdown
+### 진행 상태
+
+| 항목 | 진척 | 상태 |
+|------|-----:|:----:|
+| 개발 | 75% | **진행**{.badge .blue} |
+
+```mermaid
+flowchart LR
+    A[요구사항] --> B{검토} -->|승인| C[개발]
+```
+````
+
+오른쪽 미리보기에 **색 배지가 붙은 표와 흐름도 그림**이 바로 그려집니다(위 실행 화면 GIF 참고). 표·코드 하이라이트·체크박스·각주·알림 상자(`!!! note`)·열 배치(`::: columns`)도 같은 방식으로 씁니다.
+
+
+---
+
+## 📥 다운로드 후 실행 (릴리스 사용자용)
+
+[릴리스 저장소의 GitHub Releases](https://github.com/wbslog/jm-markdowneditor-release/releases)에서 자신의 OS에 맞는 파일을 받아 실행합니다.
+고정 다운로드 주소: <https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.exe>
+직접 빌드하지 않고 바로 쓰고 싶은 분은 이 방법을 사용하세요.
+
+### 🪟 Windows
+
+**패키지 관리자로 설치** (명령 한 줄, 업데이트도 명령으로):
+
+```powershell
+# Scoop
+scoop bucket add jm-mdv https://github.com/wbslog/jm-markdowneditor-release
+scoop install jm-mdv/jm-mdv
+```
+
+**직접 내려받아 실행**:
+
+1. 릴리스에서 **`jm-mdv.exe`** (또는 `jm-mdv-win.zip`)를 받습니다. zip이면 압축을 풉니다.
+2. `jm-mdv.exe`를 더블클릭해 실행합니다.
+3. **"Windows의 PC 보호"(SmartScreen)** 경고가 뜨면 → **추가 정보** → **실행**을 누릅니다.
+   (서명이 없는 앱이라 나오는 정상 경고이며, 최초 1회만 확인하면 됩니다.)
+
+### 🍎 macOS — 릴리스에서 내려받아 설치
+
+> 2026-10-26 부터 **릴리스마다 `jm-mdv.app.zip` 이 자동으로 함께 올라갑니다** (GitHub Actions 의 macOS 러너가
+> `build_mac.sh` 로 빌드). 예전의 "터미널 한 줄 설치"는 소스 저장소 비공개 전환으로 더 이상 동작하지 않습니다.
+
+1. [최신 릴리스](https://github.com/wbslog/jm-markdowneditor-release/releases/latest) 에서 **`jm-mdv.app.zip`** 을 내려받습니다.
+   (고정 주소: `https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.app.zip`)
+2. 압축을 풀고 `jm-mdv.app` 을 **응용 프로그램** 폴더로 옮깁니다.
+3. **처음 실행 시 "손상되었기 때문에 열 수 없습니다 → 휴지통으로 이동" 창이 뜹니다.** Apple 공증을 받지 않은 앱을
+   인터넷에서 받으면 나오는 정상 동작이며(앱은 멀쩡함), 아래 둘 중 하나로 한 번만 풀면 이후는 더블클릭으로 됩니다.
+   - 터미널(`⌘+Space` → 터미널)에 붙여넣고 Enter:
+     ```bash
+     xattr -dr com.apple.quarantine /Applications/jm-mdv.app && open /Applications/jm-mdv.app
+     ```
+   - 또는 창에서 **취소** → **시스템 설정 → 개인정보 보호 및 보안** 맨 아래 "jm-mdv 차단됨" 옆 **그래도 열기**.
+   - macOS 14 이하에서는 **우클릭 → 열기 → 열기** 로도 통과됩니다(macOS 15 부터는 이 우회가 없어짐).
+4. 빌드는 Apple Silicon(arm64) 기준입니다. Intel Mac 은 Rosetta 로 실행되지 않으므로 필요하면 요청해 주세요.
+
+#### 🔄 macOS 업데이트 방법
+
+macOS 는 코드 서명/공증이 없어 **앱이 스스로 교체하지 않습니다.** 새 버전이 있으면 앱의 **🚀 업데이트** 창에 안내가 뜨며,
+위 1~3 을 다시 하면 됩니다(기존 `jm-mdv.app` 을 덮어쓰기). 설정·세션 파일은 홈 폴더에 있어 그대로 유지됩니다.
+
+> Windows는 종전대로 **⬇️ 다운로드 및 재시작** 으로 자동 업데이트됩니다.
+
 
 ---
 
 ## 화면 구성
 
-- **상단 툴바**: 새 파일 / 디렉토리 / 열기 / 저장 / HTML 내보내기 버튼 + 현재 파일 경로 표시(미저장 시 ● 표시)
-  - 파일 경로 클릭 시 탐색기가 열리고 해당 파일이 선택됨
-- **좌측 디렉토리 패널** (`🗂️ 디렉토리` 버튼으로 열고 닫음)
-  - 열린 파일이 있으면 그 파일 위치, 없으면 홈 디렉토리가 기본 표시
-  - 상단에 모든 드라이브(C:, D:, …) 버튼 고정 표시, 클릭으로 바로 이동
-  - 폴더 한 번 클릭 → 이동, md 파일 더블 클릭 → 열기
-  - 닫았다 다시 열면 마지막 탐색 위치 유지
-- **좌측**: 마크다운 원본 편집기 (다크 테마)
-- **우측**: 실시간 렌더링 미리보기 (키를 뗄 때마다 즉시 갱신, 마우스 드래그로 텍스트 선택/복사 가능)
+- **상단 툴바**: 새 파일 · 디렉토리 · 파일 메뉴 · 저장 · 검색 · HTML 내보내기 · 설명서, 오른쪽에 확대/축소 · ☀️/🌙 테마 · KOR/ENG · ⚙️ 설정
+- **파일 탭 + 경로 줄**: 열린 파일 탭(미저장 시 ●), 그 아래 현재 파일의 전체 경로와 `📂 폴더 열기` · `📋 경로 복사`
+- **좌측 디렉토리 패널** (`🗂️ 디렉토리` 로 열고 닫기): 탐색기식 폴더 트리, 드라이브 버튼, 1초마다 자동 새로고침
+- **가운데**: 마크다운 원본 편집기 (또는 `🖊 웹에디터` 로 결과 화면을 직접 편집)
+- **오른쪽**: 실시간 미리보기 (드래그로 글자 선택·복사, 스페이스바 + 드래그로 화면 이동)
 - **하단 상태바**: 커서 위치(줄:칸), 글자 수, 저장 알림
-- 가운데 세로 막대를 드래그하면 좌우 비율 조절
+- 가운데 세로 막대를 끌어 좌우 폭 조절
 
 
 ---
@@ -81,6 +150,24 @@ jm-mdv 의 주요 기능을 요약하면 다음과 같습니다. (버튼·단축
 
 ---
 
+## ⌨️ 단축키
+
+macOS 는 `Ctrl` 대신 `⌘(Command)` 를 누릅니다.
+
+| 단축키 | 기능 |
+|:-------|:-----|
+| `Ctrl+N` | 새 문서 |
+| `Ctrl+O` | 파일 열기 (여러 개 선택 시 탭으로) |
+| `Ctrl+S` | 저장 (Confluence 문서는 Confluence 에, Office 문서는 원본에) |
+| `Ctrl+Shift+S` | 다른 이름으로 저장 |
+| `Ctrl+F` | 검색 — `Enter` / `Shift+Enter` 또는 `F3` / `Shift+F3` 로 다음·이전, `Esc` 로 닫기 |
+| `Ctrl+마우스 휠` | 확대/축소 (50~200%) |
+| `Space` + 드래그 | 미리보기 화면 이동 |
+| `Tab` | 공백 4칸 입력 |
+
+
+---
+
 ## 🚀 자동 업데이트
 
 앱을 시작하면 **릴리스 전용 저장소** [jm-markdowneditor-release](https://github.com/wbslog/jm-markdowneditor-release)의
@@ -90,11 +177,6 @@ GitHub Releases에서 새 버전을 자동 확인합니다 (v1.30.0부터. 소�
   **기존 프로그램이 있는 폴더에 내려받은 뒤** 기존 앱을 종료하고 새 파일을 자동 실행합니다.
 - 새 버전을 처음 실행하면 **추가/개선 내용**(릴리스에 작성한 메시지)이 안내창으로 표시됩니다.
   **다시 보지 않기**를 체크하면 이후 버전에서도 표시되지 않습니다.
-
-> **릴리스 올릴 때 규칙** (자동 업데이트가 인식하려면):
-> - 태그: `v1.7.0` 형식 (`v` + 버전)
-> - 파일명: Windows는 `jm-mdv.exe`, macOS는 `jm-mdv.app.zip` (v1.26.0 부터 버전 없이 고정; macOS 는 소스 저장소에 `v<버전>` 태그를 푸시하면 Actions 가 자동 업로드)
-> - **릴리스 설명(body)** 에 적은 내용이 "새로운 기능" 안내창에 그대로 표시됩니다 (마크다운 지원)
 
 
 ---
@@ -147,7 +229,39 @@ Confluence Cloud 문서(특정 **폴더** 하위)를 앱에서 바로 열고 편
 
 > 편집 왕복(round-trip)을 위해 원본 마크다운을 페이지의 content property로 함께 보존합니다.
 > 설정값(토큰 포함)은 사용자 홈의 `.jm-mdv-confluence.json`에 로컬 저장됩니다.
-> 설정값은 사용자 홈의 `.jm-mdv-confluence.json`에 저장됩니다(토큰 포함, 로컬 저장).
+
+
+---
+
+## 🔧 문제 해결
+
+| 증상 | 해결 |
+|:-----|:-----|
+| **"Windows의 PC 보호"** 창이 뜨고 실행되지 않음 | **추가 정보 → 실행**. 코드 서명이 없는 앱이라 나오는 경고이며 처음 한 번만 확인하면 됩니다 |
+| macOS 에서 **"손상되었기 때문에 열 수 없습니다"** | 터미널에서 `xattr -dr com.apple.quarantine /Applications/jm-mdv.app` 실행 후 다시 열기 ([macOS 설치](#-macos--릴리스에서-내려받아-설치)) |
+| 창이 뜨지 않거나 흰 화면만 보임 | **Microsoft Edge WebView2 런타임**이 필요합니다(Windows 10/11 에 대부분 기본 설치). 없으면 [WebView2 런타임](https://developer.microsoft.com/microsoft-edge/webview2/) 설치 |
+| `.md` 를 더블클릭해도 예전 버전이 열림 | 파일 연결이 옛 exe 를 가리키는 경우입니다. `.md` 우클릭 → 연결 프로그램 → 다른 앱 선택 → 새 `jm-mdv.exe` 지정 |
+| Excel · Word 저장이 **"다른 프로그램에서 사용 중"** 으로 거부됨 | 그 파일을 연 Office 프로그램을 닫고 다시 저장 |
+| Excel 차트·이미지가 저장 후 사라짐 | 차트·이미지·피벗은 보존되지 않습니다(열 때 안내줄에 경고). 이런 파일은 `🖥️ 기본 프로그램으로 열기` 로 편집 |
+| 메모리를 과하게 쓰거나 **응답 없음** | `jm-mdv.exe` 와 같은 폴더에 생기는 `jm-mdv_dump.log` 를 아래 이메일로 보내 주세요 |
+
+
+---
+
+## 💻 지원 환경
+
+| OS | 요구 사항 |
+|:---|:----------|
+| Windows | Windows 10 / 11 (64비트), Microsoft Edge WebView2 런타임(대부분 기본 설치) |
+| macOS | Apple Silicon(M1 이상) Mac. 공증되지 않은 앱이라 처음 한 번 실행 허용 필요 |
+
+
+---
+
+## 💌 문의 · 버그 신고
+
+버그 신고 · 기능 요청 · 기타 문의는 **[jinroh77@gmail.com](mailto:jinroh77@gmail.com)** 으로 보내 주세요.
+문제가 생긴 상황(무엇을 눌렀는지, 어떤 파일이었는지)과 앱 버전(`⚙️ 설정 → 버전 기록`)을 함께 적어 주시면 빨리 확인할 수 있습니다.
 
 
 ---
@@ -161,57 +275,6 @@ Confluence Cloud 문서(특정 **폴더** 하위)를 앱에서 바로 열고 편
 | **v1.44.1** | 2026-12-01 | 버전 기록의 각 버전 내용을 1~3줄 요약으로 간결하게 정리 |
 
 > 이전 버전 기록은 앱의 **`⚙️ 설정 → 버전 기록`** 또는 [Releases](https://github.com/wbslog/jm-markdowneditor-release/releases) 에서 볼 수 있습니다.
-
-
----
-
-## 📥 다운로드 후 실행 (릴리스 사용자용)
-
-[릴리스 저장소의 GitHub Releases](https://github.com/wbslog/jm-markdowneditor-release/releases)에서 자신의 OS에 맞는 파일을 받아 실행합니다.
-고정 다운로드 주소: <https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.exe>
-직접 빌드하지 않고 바로 쓰고 싶은 분은 이 방법을 사용하세요.
-
-### 🪟 Windows
-
-**패키지 관리자로 설치** (명령 한 줄, 업데이트도 명령으로):
-
-```powershell
-# Scoop
-scoop bucket add jm-mdv https://github.com/wbslog/jm-markdowneditor-release
-scoop install jm-mdv/jm-mdv
-```
-
-**직접 내려받아 실행**:
-
-1. 릴리스에서 **`jm-mdv.exe`** (또는 `jm-mdv-win.zip`)를 받습니다. zip이면 압축을 풉니다.
-2. `jm-mdv.exe`를 더블클릭해 실행합니다.
-3. **"Windows의 PC 보호"(SmartScreen)** 경고가 뜨면 → **추가 정보** → **실행**을 누릅니다.
-   (서명이 없는 앱이라 나오는 정상 경고이며, 최초 1회만 확인하면 됩니다.)
-
-### 🍎 macOS — 릴리스에서 내려받아 설치
-
-> 2026-10-26 부터 **릴리스마다 `jm-mdv.app.zip` 이 자동으로 함께 올라갑니다** (GitHub Actions 의 macOS 러너가
-> `build_mac.sh` 로 빌드). 예전의 "터미널 한 줄 설치"는 소스 저장소 비공개 전환으로 더 이상 동작하지 않습니다.
-
-1. [최신 릴리스](https://github.com/wbslog/jm-markdowneditor-release/releases/latest) 에서 **`jm-mdv.app.zip`** 을 내려받습니다.
-   (고정 주소: `https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.app.zip`)
-2. 압축을 풀고 `jm-mdv.app` 을 **응용 프로그램** 폴더로 옮깁니다.
-3. **처음 실행 시 "손상되었기 때문에 열 수 없습니다 → 휴지통으로 이동" 창이 뜹니다.** Apple 공증을 받지 않은 앱을
-   인터넷에서 받으면 나오는 정상 동작이며(앱은 멀쩡함), 아래 둘 중 하나로 한 번만 풀면 이후는 더블클릭으로 됩니다.
-   - 터미널(`⌘+Space` → 터미널)에 붙여넣고 Enter:
-     ```bash
-     xattr -dr com.apple.quarantine /Applications/jm-mdv.app && open /Applications/jm-mdv.app
-     ```
-   - 또는 창에서 **취소** → **시스템 설정 → 개인정보 보호 및 보안** 맨 아래 "jm-mdv 차단됨" 옆 **그래도 열기**.
-   - macOS 14 이하에서는 **우클릭 → 열기 → 열기** 로도 통과됩니다(macOS 15 부터는 이 우회가 없어짐).
-4. 빌드는 Apple Silicon(arm64) 기준입니다. Intel Mac 은 Rosetta 로 실행되지 않으므로 필요하면 요청해 주세요.
-
-#### 🔄 macOS 업데이트 방법
-
-macOS 는 코드 서명/공증이 없어 **앱이 스스로 교체하지 않습니다.** 새 버전이 있으면 앱의 **🚀 업데이트** 창에 안내가 뜨며,
-위 1~3 을 다시 하면 됩니다(기존 `jm-mdv.app` 을 덮어쓰기). 설정·세션 파일은 홈 폴더에 있어 그대로 유지됩니다.
-
-> Windows는 종전대로 **⬇️ 다운로드 및 재시작** 으로 자동 업데이트됩니다.
 
 
 ---
