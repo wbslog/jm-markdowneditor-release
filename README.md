@@ -8,6 +8,24 @@
 
 ---
 
+<!-- HERO:BEGIN (홍보용 상단 블록 — tools/make_release_readme.py 가 릴리스 저장소에 그대로 복사) -->
+
+[![최신 버전](https://img.shields.io/github/v/release/wbslog/jm-markdowneditor-release?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=4f46e5)](https://github.com/wbslog/jm-markdowneditor-release/releases/latest) [![Downloads](https://img.shields.io/github/downloads/wbslog/jm-markdowneditor-release/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=0067c0)](https://github.com/wbslog/jm-markdowneditor-release/releases) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-555555?style=flat) [![License](https://img.shields.io/badge/license-Freeware-2ea44f?style=flat)](https://github.com/wbslog/jm-markdowneditor-release/blob/main/LICENSE) [![Scoop](https://img.shields.io/badge/scoop-jm--mdv-3a5fcd?style=flat)](#-다운로드-후-실행-릴리스-사용자용)
+
+[![Windows 다운로드](https://img.shields.io/badge/Windows-jm--mdv.exe%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-0067c0?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.exe) [![macOS 다운로드](https://img.shields.io/badge/macOS-jm--mdv.app.zip%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/wbslog/jm-markdowneditor-release/releases/latest/download/jm-mdv.app.zip)
+
+🌐 **한국어** · [English](README.en.md)
+
+![jm-mdv 실행 화면](docs/images/demo.gif)
+
+| 라이트 모드 | Excel 문서 편집 | 설정 · 미리보기 테마 |
+|:---:|:---:|:---:|
+| ![light](docs/images/main-light.png) | ![office](docs/images/office.png) | ![settings](docs/images/settings.png) |
+
+<!-- HERO:END -->
+
+---
+
 Windows용 실시간 마크다운 에디터/뷰어 (무설치 단일 exe). 프로그램 아이콘은 **JM 모노그램**(`assets/jm-mdv.ico`, `tools/make_icon.py` 로 생성).
 
 **Excel(xlsx/xlsm) · Word(docx) · PowerPoint(pptx) 문서도 열어서 수정·저장**할 수 있습니다(v1.40.0, Office 설치 불필요) — 아래 [Office 문서](#-office-문서-excel--word--powerpoint-열기와-수정) 참조.
@@ -154,6 +172,16 @@ Confluence Cloud 문서(특정 **폴더** 하위)를 앱에서 바로 열고 편
 직접 빌드하지 않고 바로 쓰고 싶은 분은 이 방법을 사용하세요.
 
 ### 🪟 Windows
+
+**패키지 관리자로 설치** (명령 한 줄, 업데이트도 명령으로):
+
+```powershell
+# Scoop
+scoop bucket add jm-mdv https://github.com/wbslog/jm-markdowneditor-release
+scoop install jm-mdv/jm-mdv
+```
+
+**직접 내려받아 실행**:
 
 1. 릴리스에서 **`jm-mdv.exe`** (또는 `jm-mdv-win.zip`)를 받습니다. zip이면 압축을 풉니다.
 2. `jm-mdv.exe`를 더블클릭해 실행합니다.
