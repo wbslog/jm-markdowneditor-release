@@ -98,6 +98,24 @@ scoop install jm-mdv/jm-mdv
 ---
 
 
+## 🎬 Feature tour
+
+The main features, shown in the real app. Click an image to see it full size.
+
+| 📈 Mermaid diagrams | ↔️ Resize editor and preview |
+|:---:|:---:|
+| [![Mermaid diagrams](docs/images/tour-mermaid-en.png)](docs/images/tour-mermaid-en.png) | [![Resize panes](docs/images/tour-split-en.gif)](docs/images/tour-split-en.gif) |
+| A `mermaid` code block becomes a flowchart, sequence diagram or pie chart | Drag the center divider to change the ratio (double-click for 50:50) |
+| **🔗 Confluence** | **📁 Folders and files** |
+| [![Confluence](docs/images/tour-confluence-en.gif)](docs/images/tour-confluence-en.gif) | [![Folders](docs/images/tour-folders-en.gif)](docs/images/tour-folders-en.gif) |
+| Expand folders and pages, open one as a tab, edit and press `Ctrl+S` to update it | Right-click to create folders and files, drag to move them, rename in place |
+
+> The folders and pages in the Confluence clip are sample data.
+
+
+---
+
+
 ## ✨ Features
 
 - **Live preview editing** — editor and preview side by side, multiple files in tabs, synchronized scrolling, zoom 50–200 %

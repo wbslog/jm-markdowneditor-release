@@ -120,6 +120,23 @@ macOS 는 코드 서명/공증이 없어 **앱이 스스로 교체하지 않습�
 
 ---
 
+## 🎬 화면 미리보기
+
+주요 기능을 실제 화면으로 보여 줍니다. 이미지를 누르면 크게 볼 수 있습니다.
+
+| 📈 Mermaid 다이어그램 | ↔️ 편집기 · 미리보기 폭 조절 |
+|:---:|:---:|
+| [![Mermaid 다이어그램](docs/images/tour-mermaid.png)](docs/images/tour-mermaid.png) | [![폭 조절](docs/images/tour-split.gif)](docs/images/tour-split.gif) |
+| `mermaid` 코드 블록이 흐름도·순서도·원형 차트로 바로 그려집니다 | 가운데 경계선을 끌어 좌우 비율을 바꿉니다(더블클릭하면 50:50) |
+| **🔗 Confluence 연동** | **📁 폴더 기능** |
+| [![Confluence 연동](docs/images/tour-confluence.gif)](docs/images/tour-confluence.gif) | [![폴더 기능](docs/images/tour-folders.gif)](docs/images/tour-folders.gif) |
+| 폴더·페이지 목록을 펼쳐 문서를 탭으로 열고, 편집 후 `Ctrl+S` 로 업데이트합니다 | 우클릭으로 새 폴더·새 파일을 만들고, 드래그로 옮기고, 이름을 바꿉니다 |
+
+> Confluence 화면의 폴더·페이지는 예시 데이터입니다.
+
+
+---
+
 ## 화면 구성
 
 - **상단 툴바**: 새 파일 · 디렉토리 · 파일 메뉴 · 저장 · 검색 · HTML 내보내기 · 설명서, 오른쪽에 확대/축소 · ☀️/🌙 테마 · KOR/ENG · ⚙️ 설정
