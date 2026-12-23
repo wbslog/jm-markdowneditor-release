@@ -124,6 +124,7 @@ The main features, shown in the real app. Click an image to see it full size.
 - **Rich Markdown** — tables, syntax-highlighted code, task lists, footnotes, admonitions (`!!! note`), badges, column layout (`::: columns`), **Mermaid diagrams**
 - **Office documents** — xlsx / xlsm / docx / pptx open as Markdown; `Ctrl+S` writes only the changed cells, paragraphs and text boxes back, keeping formulas and formatting
 - **Edit right in the preview** — double-click the preview to edit in place; only the lines you change are written back to the Markdown source
+- **Clickable checkboxes and radios** — click `- [ ]` checkboxes or `- ( )` radio items in the preview and the source follows; the ◀ arrows on both sides track the cursor live on the same line
 - **Confluence Cloud** — browse, open, edit and update pages, or upload the current document as a new page
 - **More** — HTML export, automatic backups, built-in manual, automatic updates
 
