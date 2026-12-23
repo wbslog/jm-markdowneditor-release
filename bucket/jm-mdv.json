@@ -1,13 +1,13 @@
 {
-    "version": "1.46.0",
+    "version": "1.47.0",
     "description": "Portable Markdown editor with live preview, Mermaid diagrams and Excel/Word/PowerPoint editing",
     "homepage": "https://github.com/wbslog/jm-markdowneditor-release",
     "license": {
         "identifier": "Freeware",
         "url": "https://github.com/wbslog/jm-markdowneditor-release/blob/main/LICENSE"
     },
-    "url": "https://github.com/wbslog/jm-markdowneditor-release/releases/download/v1.46.0/jm-mdv.exe",
-    "hash": "2efb5470b268c82f6147b587fcce5dc129c5bd5d09865b739b6a892a1b968ed3",
+    "url": "https://github.com/wbslog/jm-markdowneditor-release/releases/download/v1.47.0/jm-mdv.exe",
+    "hash": "037f308ccff89c5412e5db916ff179a794ac9f71bff110865d4624fb56e5951d",
     "bin": "jm-mdv.exe",
     "shortcuts": [
         [
